@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌻 Flores Amarillas para Ti</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- CIELO Y NUBES -->
+  <div class="cielo">
+    <div class="nube nube1"></div>
+    <div class="nube nube2"></div>
+    <div class="nube nube3"></div>
+    <div class="sol">
+      <div class="sol-brillo"></div>
+    </div>
+  </div>
+
+  <!-- MENSAJE FLOTANTE (pequeño, siempre visible) -->
+  <div class="mensaje-contenedor">
+    <div class="mensaje-texto">🌻 ¡Flores Amarillas Aunque no sean reales pero si virtuales siempre estaran cuando tu quieras verlas!!!<br>  y nunca se marchitan ni necesitan agua.. jaja pense en todo hija XD🌻</div>
+  </div>
+
+  <!-- OVERLAY DE BIENVENIDA CON TYPEWRITER -->
+  <div class="overlay-inicio" id="overlayInicio">
+    <div class="carta">
+      <div class="carta-emoji">🌻</div>
+      <div class="typewriter-texto" id="typewriterTexto"></div>
+      <div class="cursor-tipo" id="cursorTipo">|</div>
+      <div class="botones-carta" id="botonesCarta" style="display:none">
+        <button class="btn-carta btn-imagen" id="btnImagen">🖼️ Ver imagen</button>
+        <button class="btn-carta btn-stop" id="btnStop">⏹ Detener música</button>
+        <button class="btn-carta btn-cerrar" id="btnCerrar">✨ Entrar al jardín</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE IMAGEN -->
+  <div class="modal-imagen" id="modalImagen" style="display:none">
+    <div class="modal-contenido">
+      <div class="modal-emoji">🌸💛🌻💛🌸</div>
+      <div class="imagen-marco">
+        <img
+          src="image/soleli.jpg"
+          alt="Para ti Soleli"
+          style="
+            width: 100%;
+            max-width: 320px;
+            border-radius: 16px;
+            border: 3px solid #FFB800;
+            box-shadow: 0 6px 24px rgba(0,0,0,0.18);
+            display: block;
+            margin: 0 auto;
+          "
+        />
+        <p class="imagen-caption">¡Para ti... gracias por hacerme sentir este sentimiento hacia ti que tengo... y pensar que todo empeso en este tiempo aunque en ese tiempo no te lo dije ya sabes porque bueno ahora quiero mas que nunca que lo sepas !te quiero mucho!!!!! 💛</p>
+      </div>
+      <button class="btn-cerrar-modal" id="btnCerrarModal">✕ Cerrar</button>
+    </div>
+  </div>
+
+  <!-- BOTONES FLOTANTES EN EL JARDÍN -->
+  <div class="controles-jardin">
+    <button class="btn-jardin" id="btnVerCarta" title="Ver mensaje">💌 Carta</button>
+    <button class="btn-jardin btn-jardin-foto" id="btnVerFoto" title="Ver foto">🖼️ Foto</button>
+  </div>
+
+  <!-- CONTROLES DE MÚSICA (esquina derecha) -->
+  <div class="controles-musica">
+    <button class="btn-musica" id="btnMusica" title="Pausar/Reanudar">
+      <span id="iconoMusica">⏸ ♪</span>
+    </button>
+  </div>
+
+  <!-- VISUALIZADOR DE MÚSICA -->
+  <div class="visualizador activo" id="visualizador">
+    <div class="barra" style="--i:1"></div>
+    <div class="barra" style="--i:2"></div>
+    <div class="barra" style="--i:3"></div>
+    <div class="barra" style="--i:4"></div>
+    <div class="barra" style="--i:5"></div>
+    <div class="barra" style="--i:6"></div>
+    <div class="barra" style="--i:7"></div>
+    <div class="barra" style="--i:8"></div>
+  </div>
+
+  <!-- ESCENA DE FLORES -->
+  <div class="escena">
+
+    <div class="flor f1">
+      <div class="cabeza-flor">
+        <div class="petalos" id="p1"></div>
+        <div class="centro"></div>
+      </div>
+      <div class="tallo">
+        <div class="hoja hoja-izq"></div>
+        <div class="hoja hoja-der"></div>
+      </div>
+    </div>
+
+    <div class="flor f2">
+      <div class="cabeza-flor grande">
+        <div class="petalos" id="p2"></div>
+        <div class="centro grande"></div>
+      </div>
+      <div class="tallo alto">
+        <div class="hoja hoja-izq"></div>
+        <div class="hoja hoja-der"></div>
+      </div>
+    </div>
+
+    <div class="flor f3">
+      <div class="cabeza-flor">
+        <div class="petalos" id="p3"></div>
+        <div class="centro"></div>
+      </div>
+      <div class="tallo medio">
+        <div class="hoja hoja-izq"></div>
+        <div class="hoja hoja-der"></div>
+      </div>
+    </div>
+
+    <div class="flor f4">
+      <div class="cabeza-flor gigante">
+        <div class="petalos" id="p4"></div>
+        <div class="centro gigante"></div>
+      </div>
+      <div class="tallo alto">
+        <div class="hoja hoja-izq"></div>
+        <div class="hoja hoja-der"></div>
+      </div>
+    </div>
+
+    <div class="flor f5">
+      <div class="cabeza-flor">
+        <div class="petalos" id="p5"></div>
+        <div class="centro"></div>
+      </div>
+      <div class="tallo">
+        <div class="hoja hoja-izq"></div>
+        <div class="hoja hoja-der"></div>
+      </div>
+    </div>
+
+    <div class="flor f6">
+      <div class="cabeza-flor grande">
+        <div class="petalos" id="p6"></div>
+        <div class="centro grande"></div>
+      </div>
+      <div class="tallo medio">
+        <div class="hoja hoja-izq"></div>
+        <div class="hoja hoja-der"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- MARIPOSAS -->
+  <div class="mariposa m1" id="m1">
+    <svg viewBox="0 0 40 30" width="40" height="30">
+      <ellipse cx="10" cy="11" rx="10" ry="12" fill="#FF8C00" opacity="0.85" transform="rotate(-25 10 11)"/>
+      <ellipse cx="30" cy="11" rx="10" ry="12" fill="#FF8C00" opacity="0.85" transform="rotate(25 30 11)"/>
+      <ellipse cx="9"  cy="22" rx="7"  ry="9"  fill="#FFB700" opacity="0.85" transform="rotate(20 9 22)"/>
+      <ellipse cx="31" cy="22" rx="7"  ry="9"  fill="#FFB700" opacity="0.85" transform="rotate(-20 31 22)"/>
+      <ellipse cx="20" cy="15" rx="2.5" ry="10" fill="#3a1a00"/>
+    </svg>
+  </div>
+
+  <div class="mariposa m2" id="m2">
+    <svg viewBox="0 0 40 30" width="32" height="24">
+      <ellipse cx="10" cy="11" rx="10" ry="12" fill="#e040fb" opacity="0.8" transform="rotate(-25 10 11)"/>
+      <ellipse cx="30" cy="11" rx="10" ry="12" fill="#e040fb" opacity="0.8" transform="rotate(25 30 11)"/>
+      <ellipse cx="9"  cy="22" rx="7"  ry="9"  fill="#ce93d8" opacity="0.8" transform="rotate(20 9 22)"/>
+      <ellipse cx="31" cy="22" rx="7"  ry="9"  fill="#ce93d8" opacity="0.8" transform="rotate(-20 31 22)"/>
+      <ellipse cx="20" cy="15" rx="2.5" ry="10" fill="#1a0020"/>
+    </svg>
+  </div>
+
+  <!-- PARTÍCULAS / CONFETI -->
+  <div class="particulas" id="particulas"></div>
+
+  <!-- PASTO -->
+  <div class="pasto"></div>
+  <div class="tierra"></div>
+
+  <!-- AUDIO -->
+  <audio id="miAudio" src="sound/musica.mp4" loop></audio>
+
+  <script src="js/flores.js"></script>
+  <script src="js/musica.js"></script>
+  <script src="js/particulas.js"></script>
+
+  <!-- Botones del jardín: abrir carta y foto -->
+  <script>
+    document.getElementById('btnVerCarta').addEventListener('click', function() {
+      var overlay = document.getElementById('overlayInicio');
+      if (overlay) {
+        overlay.style.display = 'flex';
+        overlay.classList.remove('oculto');
+      }
+    });
+    document.getElementById('btnVerFoto').addEventListener('click', function() {
+      var modal = document.getElementById('modalImagen');
+      if (modal) modal.style.display = 'flex';
+    });
+  </script>
+
+</body>
+</html>
